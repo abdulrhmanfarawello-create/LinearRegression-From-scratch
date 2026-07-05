@@ -1,0 +1,32 @@
+import numpy as np
+import matplotlib.pyplot as plt
+class LinearRegression:
+   def __init__(self, lr=0.01,epochs=1000):
+      self.lr = lr
+      self.epochs = epochs
+      self.m = np.random.random()
+      self.b = np.random.random()
+      self.losses =[]
+   def fit(self, X, y):
+      X= np.array(X)
+      y = np.array(y)
+      n = len(X)
+      for i in range(self.epochs):
+         predict =(self.m*X)+ self.b
+         error = y  - predict
+         loss = error**2
+         self.losses.append(loss)
+         dm =(-2/n)  * np.sum(error*X)
+         db =(-2/n)  * np.sum(error)
+         self.m  -= self.lr*dm
+         self.b  -= self.lr*db
+   def predict(self, X):
+      X = np.array(X)
+      y_pred =(self.m*X)  + self.b
+      return y_pred
+   def plot_loss(self):
+      plt.plot(self.losses)
+      plt.xlabel("epoch")
+      plt.ylabel("loss")
+      plt.title("loss plot")
+      plt.show()
